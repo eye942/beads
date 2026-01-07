@@ -21,7 +21,7 @@ Beads has several components - here's what they are and when you need them:
 
 | Environment | What to Install |
 |-------------|-----------------|
-| Claude Code, Cursor, Windsurf | bd CLI (+ optional Plugin for Claude Code) |
+| Claude Code, Codex CLI, Cursor, Windsurf | bd CLI (+ optional Plugin for Claude Code) |
 | Claude Desktop (no shell) | MCP server only |
 | Terminal / scripts | bd CLI only |
 | CI/CD pipelines | bd CLI only |
@@ -175,12 +175,14 @@ bd init --quiet
 
 # 3. Setup editor integration (choose one)
 bd setup claude   # Claude Code - installs SessionStart/PreCompact hooks
+bd setup codex    # Codex CLI - installs custom prompts in ~/.codex/prompts
 bd setup cursor   # Cursor IDE - creates .cursor/rules/beads.mdc
 bd setup aider    # Aider - creates .aider.conf.yml
 ```
 
 **How it works:**
 - Editor hooks/rules inject `bd prime` automatically on session start
+- Codex CLI prompts provide `/prompts:beads-*` slash commands
 - `bd prime` provides ~1-2k tokens of workflow context
 - You use `bd` CLI commands directly
 - Git hooks (installed by `bd init`) auto-sync the database
@@ -194,6 +196,7 @@ bd setup aider    # Aider - creates .aider.conf.yml
 **Verify installation:**
 ```bash
 bd setup claude --check   # Check Claude Code integration
+bd setup codex --check    # Check Codex CLI integration
 bd setup cursor --check   # Check Cursor integration
 bd setup aider --check    # Check Aider integration
 ```

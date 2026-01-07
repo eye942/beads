@@ -30,10 +30,11 @@ var setupCmd = &cobra.Command{
 	Long: `Setup integration files for AI editors and coding assistants.
 
 Recipes define where beads workflow instructions are written. Built-in recipes
-include cursor, claude, gemini, aider, factory, windsurf, cody, and kilocode.
+include cursor, claude, gemini, codex, aider, factory, windsurf, cody, and kilocode.
 
 Examples:
   bd setup cursor          # Install Cursor IDE integration
+  bd setup codex           # Install Codex CLI prompts
   bd setup --list          # Show all available recipes
   bd setup --print         # Print the template to stdout
   bd setup -o rules.md     # Write template to custom path
@@ -169,6 +170,9 @@ func runRecipe(name string) {
 	case "aider":
 		runAiderRecipe()
 		return
+	case "codex":
+		runCodexRecipe()
+		return
 	case "cursor":
 		runCursorRecipe()
 		return
@@ -294,6 +298,18 @@ func runAiderRecipe() {
 		return
 	}
 	setup.InstallAider()
+}
+
+func runCodexRecipe() {
+	if setupCheck {
+		setup.CheckCodex()
+		return
+	}
+	if setupRemove {
+		setup.RemoveCodex()
+		return
+	}
+	setup.InstallCodex()
 }
 
 func findBeadsDir() string {

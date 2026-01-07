@@ -78,6 +78,12 @@ var BuiltinRecipes = map[string]Recipe{
 		GlobalPath:  "~/.gemini/settings.json",
 		ProjectPath: ".gemini/settings.json",
 	},
+	"codex": {
+		Name:        "Codex CLI",
+		Path:        "~/.codex/prompts",
+		Type:        TypeMultiFile,
+		Description: "Codex CLI custom prompts",
+	},
 	"factory": {
 		Name:        "Factory.ai (Droid)",
 		Path:        "AGENTS.md",

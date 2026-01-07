@@ -722,18 +722,21 @@ bd sync  # Force immediate sync, bypass debounce
 # Setup editor integration (choose based on your editor)
 bd setup factory  # Factory.ai Droid - creates/updates AGENTS.md (universal standard)
 bd setup claude   # Claude Code - installs SessionStart/PreCompact hooks
+bd setup codex    # Codex CLI - installs custom prompts in ~/.codex/prompts
 bd setup cursor   # Cursor IDE - creates .cursor/rules/beads.mdc
 bd setup aider    # Aider - creates .aider.conf.yml
 
 # Check if integration is installed
 bd setup factory --check
 bd setup claude --check
+bd setup codex --check
 bd setup cursor --check
 bd setup aider --check
 
 # Remove integration
 bd setup factory --remove
 bd setup claude --remove
+bd setup codex --remove
 bd setup cursor --remove
 bd setup aider --remove
 ```

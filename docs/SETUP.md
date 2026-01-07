@@ -17,6 +17,7 @@ The `bd setup` command uses a **recipe-based architecture** to configure beads i
 | `kilocode` | `.kilocode/rules/beads.md` | Rules file |
 | `claude` | `~/.claude/settings.json` | SessionStart/PreCompact hooks |
 | `gemini` | `~/.gemini/settings.json` | SessionStart/PreCompress hooks |
+| `codex` | `~/.codex/prompts/*.md` | Custom prompts (slash commands) |
 | `factory` | `AGENTS.md` | Marked section |
 | `aider` | `.aider.conf.yml` + `.aider/` | Multi-file config |
 
@@ -32,12 +33,14 @@ bd setup windsurf   # Windsurf
 bd setup kilocode   # Kilo Code
 bd setup claude     # Claude Code
 bd setup gemini     # Gemini CLI
+bd setup codex      # Codex CLI
 bd setup factory    # Factory.ai Droid
 bd setup aider      # Aider
 
 # Verify installation
 bd setup cursor --check
 bd setup claude --check
+bd setup codex --check
 
 # Print template to stdout (for inspection)
 bd setup --print
@@ -255,6 +258,41 @@ The hooks call `bd prime` which:
 
 This works identically to Claude Code integration, using Gemini CLI's hook system (SessionStart and PreCompress events).
 
+## Codex CLI
+
+Codex CLI integration installs custom prompts that act like slash commands.
+
+### Installation
+
+```bash
+bd setup codex
+```
+
+### What Gets Installed
+
+Creates custom prompt files in `~/.codex/prompts/` so Codex exposes `/prompts:beads-*` commands (e.g., `/prompts:beads-ready`).
+
+### Flags
+
+| Flag | Description |
+|------|-------------|
+| `--check` | Check if integration is installed |
+| `--remove` | Remove beads prompts |
+
+### Examples
+
+```bash
+# Check if prompts are installed
+bd setup codex --check
+
+# Remove prompts
+bd setup codex --remove
+```
+
+### How It Works
+
+Codex loads custom prompts from `~/.codex/prompts` at startup. Each prompt file maps to a slash command under the `prompts:` namespace.
+
 ## Cursor IDE
 
 Cursor integration creates a rules file that provides beads workflow context to the AI.
@@ -355,14 +393,14 @@ This respects Aider's philosophy of keeping humans in control while still levera
 
 ## Comparison
 
-| Feature | Factory.ai | Claude Code | Gemini CLI | Cursor | Aider |
-|---------|-----------|-------------|------------|--------|-------|
-| Command execution | Automatic | Automatic | Automatic | Automatic | Manual (/run) |
-| Context injection | AGENTS.md | Hooks | Hooks | Rules file | Config file |
-| Global install | No (per-project) | Yes | Yes | No (per-project) | No (per-project) |
-| Stealth mode | N/A | Yes | Yes | N/A | N/A |
-| Standard format | Yes (AGENTS.md) | No (proprietary) | No (proprietary) | No (proprietary) | No (proprietary) |
-| Multi-tool compatible | Yes | No | No | No | No |
+| Feature | Factory.ai | Claude Code | Gemini CLI | Codex CLI | Cursor | Aider |
+|---------|-----------|-------------|------------|----------|--------|-------|
+| Command execution | Automatic | Automatic | Automatic | Automatic | Automatic | Manual (/run) |
+| Context injection | AGENTS.md | Hooks | Hooks | Custom prompts | Rules file | Config file |
+| Global install | No (per-project) | Yes | Yes | Yes | No (per-project) | No (per-project) |
+| Stealth mode | N/A | Yes | Yes | N/A | N/A | N/A |
+| Standard format | Yes (AGENTS.md) | No (proprietary) | No (proprietary) | No (proprietary) | No (proprietary) | No (proprietary) |
+| Multi-tool compatible | Yes | No | No | No | No | No |
 
 ## Best Practices
 
@@ -371,9 +409,9 @@ This respects Aider's philosophy of keeping humans in control while still levera
    bd setup factory
    ```
 
-2. **Add tool-specific integrations as needed** - Claude hooks, Cursor rules, or Aider config for tool-specific features
+2. **Add tool-specific integrations as needed** - Claude hooks, Codex prompts, Cursor rules, or Aider config for tool-specific features
 
-3. **Install globally for Claude Code or Gemini CLI** - You'll get beads context in every project automatically
+3. **Install globally for Claude Code, Gemini CLI, or Codex CLI** - You'll get beads context in every project automatically
 
 4. **Use stealth mode in CI/CD** - `bd setup claude --stealth` or `bd setup gemini --stealth` avoids git operations that might fail in automated environments
 
